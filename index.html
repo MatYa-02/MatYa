@@ -1,0 +1,594 @@
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MatYa WorkSpace</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<style>
+/* --- BASE STYLE --- */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #fde3c2;
+  color: #2c2c2c;
+  line-height: 1.6;
+}
+
+/* --- NAV --- */
+header {
+  padding: 20px 60px;
+  background: rgba(253, 227, 194, 0.9);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+nav {
+  text-align: right;
+}
+nav a {
+  margin-left: 20px;
+  text-decoration: none;
+  font-weight: bold;
+  color: #2c2c2c;
+  cursor: pointer;
+  transition: 0.3s;
+}
+nav a:hover {
+  color: #f5b942;
+}
+
+/* --- PAGE SYSTEM --- */
+section {
+  display: none;
+  padding: 80px 60px;
+  animation: fadeIn 0.5s ease-in;
+}
+section.active {
+  display: block;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- HOME --- */
+section#home.active {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 60px;
+}
+#home img {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 20px;
+  box-shadow: 20px 20px 0px #f5b942;
+}
+
+/* --- ABOUT & CARDS --- */
+section#about.active {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 50px;
+}
+aside article {
+  background: #fff3d9;
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+article.card {
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  max-width: 900px;
+  margin: auto;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+/* --- EDUCATION TIMELINE (FIXED) --- */
+/* --- EDUCATION TIMELINE (FIXED & RESIZED) --- */
+section#education {
+  position: relative;
+  max-width: 1000px;
+  margin: auto;
+}
+section#education::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 180px; /* Ubah dari 100px ke 180px */
+  bottom: 50px;
+  width: 3px;
+  background: #f5b942;
+  transform: translateX(-50%);
+}
+
+section#education article {
+  display: flex;
+  justify-content: space-between; /* Ini akan menolak kotak ke hujung kiri & kanan */
+  align-items: center;
+  width: 100%;
+  margin-bottom: 80px;
+  position: relative;
+}
+/* Titik bulat di tengah garis */
+section#education article::after {
+  content: '';
+  position: absolute;
+  left: 50%; /* Sentiasa di tengah */
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  background: white;
+  border: 4px solid #f5b942;
+  border-radius: 50%;
+  transform: translate(-50%, -50%); /* Center yang tepat */
+  z-index: 5;
+}
+section#education figure {
+  width: 40%; /* Ubah dari 44% ke 40% */
+  margin: 0;
+}
+section#education figure img {
+  width: 100%;
+  height: 280px; /* Gambar akan sentiasa sama tinggi */
+  object-fit: cover; /* Gambar akan di-crop secara automatik supaya kemas */
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+section#education aside {
+  width: 40%; /* Ubah dari 44% ke 40% */
+  background: white;
+  padding: 30px 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+/* --- GALLERY GRID (MODERN LOOK) --- */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* Tetapkan 3 column seperti gambar */
+  gap: 20px;
+  padding: 20px 0;
+}
+
+.gallery-item {
+  background: #fff;
+  border-radius: 20px; /* Lebih bulat seperti rujukan */
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+/* Efek bila letak mouse (hover) */
+.gallery-item:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 250px; /* Sesuaikan ketinggian gambar */
+  object-fit: cover;
+  display: block;
+}
+
+/* Label kecil di bawah gambar (Optional) */
+.gallery-item article {
+  padding: 15px;
+  text-align: center;
+}
+
+.gallery-item h4 {
+  margin: 0;
+  font-size: 1rem;
+  color: #333;
+}
+
+/* Responsive: Bila buka kat phone, dia jadi 1 column */
+@media (max-width: 768px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- SOCIAL ICONS STYLE --- */
+nav.social-links {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+}
+
+.social-icon {
+  font-size: 2rem;
+  color: #2c2c2c;
+  transition: 0.3s;
+  text-decoration: none;
+}
+
+.social-icon.instagram:hover {
+  color: #E1306C;
+  transform: scale(1.2);
+}
+
+.social-icon.tiktok:hover {
+  color: #000000;
+  transform: scale(1.2);
+}
+
+/* --- FOOTER --- */
+footer {
+  text-align: center;
+  padding: 40px;
+  font-size: 14px;
+  background: #f9d9ac;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 800px) {
+  section#home.active, section#about.active { grid-template-columns: 1fr; }
+  section#education::before { left: 30px; }
+  section#education article { flex-direction: column !important; align-items: flex-start; }
+  section#education article::after { left: 30px; }
+  section#education figure, section#education aside { width: 90%; margin-left: 60px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav>
+    <a onclick="openPage('home')">Home</a>
+    <a onclick="openPage('about')">About</a>
+    <a onclick="openPage('education')">Education</a>
+    <a onclick="openPage('experience')">Experience</a>
+    <a onclick="openPage('family')">Family</a>
+    <a onclick="openPage('gallery')">Gallery</a>
+    <a onclick="openPage('contact')">Contact</a>
+  </nav>
+</header>
+
+<main>
+
+<section id="home" class="active">
+  <article>
+    <small style="color:#c27c2c; font-weight:bold;">INFORMATION MANAGEMENT STUDENT</small>
+    <h1 style="font-size: 3rem; margin: 10px 0;">YASSIN HUSSAINI</h1>
+    <p>A motivated student with an interest in information organization, records management, and digital documentation.</p>
+  </article>
+  <figure>
+    <img src="photo/Profile Image.jpeg" alt="Profile Picture">
+  </figure>
+</section>
+
+<section id="about">
+  <aside>
+    <article><small>LOCATION</small><p>Kajang, Malaysia</p></article>
+    <article><small>STUDY YEAR</small><p>Year 5</p></article>
+    <article><small>HOBBY</small><p>Hiking, Playing Mobile Game, Looking at the Environment</p></article>
+    <article><small>DATE OF BIRTH</small><p>20/1/2005</p></article>
+  </aside>
+  <article>
+    <h2>About Me</h2>
+    <p>I am an Information Management student with strong interest in structured information systems. Currently completing my diploma while gaining experience through academic projects.</p>
+    <blockquote style="border-left: 4px solid #f5b942; padding-left: 15px; font-style: italic; color: #c27c2c;">
+      “Well-managed information leads to better decisions.”
+    </blockquote>
+    <h3>Personal Values</h3>
+    <ul style="list-style: square;">
+      <li>Integrity & Discipline</li>
+      <li>Continuous Learning</li>
+      <li>Skilled in Adobe Illustrator</li>
+      <li>Love to talk 24/7</li>
+    </ul>
+  </article>
+</section>
+
+<section id="education">
+    <h1 style="text-align:center; margin-bottom:80px; position:relative; z-index:10; background:#fde3c2; display:inline-block; width:100%;">
+      Education Journey
+    </h1>
+    
+    <article>
+        <figure><img src="photo/University.jpg" alt="Uni"></figure>
+        <aside>
+            <small style="color:#f5b942; font-weight:bold;">2023 - PRESENT</small>
+            <h2>UiTM Kampus Rembau</h2>
+            <p>Bachelor of Information Management (Hons.)</p>
+            <p style="font-size:0.8rem; color:#666;">Current CGPA: 3.38</p>
+        </aside>
+    </article>
+
+<article style="flex-direction: row-reverse;">
+    <figure>
+        <img src="photo/midschool.jpg" alt="School" style="width:100%; height:280px; object-fit:cover; border-radius:20px;">
+    </figure>
+    <aside>
+        <small style="color:#f5b942; font-weight:bold;">2018 - 2022</small>
+        <h2>Sekolah Seni Malaysia Kuala Lumpur</h2>
+        <p>Sijil Pelajaran Malaysia (SPM)</p>
+        <p style="font-size:0.8rem; color:#666;">Keputusan: 5A 2B</p>
+    </aside>
+</article>
+
+    <article>
+        <figure><img src="photo/Primaryschool.jpg" alt="School"></figure>
+        <aside>
+            <small style="color:#f5b942; font-weight:bold;">2012 - 2017</small>
+            <h2>SK Bandar Sunway Semenyih</h2>
+            <p>Pendidikan Rendah (UPSR)</p>
+            <p style="font-size:0.8rem; color:#666;">Keputusan: 4B 1C</p>
+        </aside>
+    </article>
+</section>
+
+<section id="experience">
+  <article class="card">
+    <h1 style="text-align:center;">Working Experience</h1>
+    <hr style="border:1px solid #eee; margin:20px 0;">
+    <h3>Internship - Unit Pengurusan Fasiliti</h3>
+    <p><em>July 2025 - Sept 2025</em></p>
+    <ul>
+      <li>Assisted in scanning and sorting work orders.</li>
+      <li>Managed physical document filing systems.</li>
+      <li>Attending various technical and event meetings</li>
+    </ul>
+    <h3>Part-time Ramadan Bazaar - Sales Assistant</h3>
+    <p><em>2022, 2023 and 2024</em></p>
+    <ul>
+    <li>Managed beverages stall during ramadan each year</li>
+    <li>Involve in preparing, packaging, selling, money collection and e-wallet transaction</li>
+    </ul>
+  </article>
+</section>
+
+<section id="family">
+  <article class="card" style="text-align:center;">
+    <h1>My Family</h1>
+    <p>Family is where life begins and love never ends.</p>
+    <figure>
+        <img src="photo/family.jpg" alt="Family Photo" style="width:100%; max-width:600px; border-radius:15px; margin:20px 0;">
+    </figure>
+    <p>I am the Second of three siblings. My parents have always been my biggest supporters in my academic journey.</p>
+  </article>
+</section>
+
+<section id="gallery">
+  <h1 style="text-align:center; margin-bottom:50px;">My Moments</h1>
+  
+  <section class="gallery-grid">
+    <article class="gallery-item">
+      <img src="photo/gallery1.jpg" alt="Work 1">
+      <article>
+        <h4>Assignment Fighter</h4>
+      </article>
+    </article>
+
+    <article class="gallery-item">
+      <img src="photo/gallery2.jpg" alt="Work 2">
+      <article>
+        <h4>Assignment Fighter</h4>
+      </article>
+    </article>
+
+    <article class="gallery-item">
+      <img src="photo/gallery3.jpg" alt="Work 3">
+      <article>
+        <h4>Assignment Fighter</h4>
+      </article>
+    </article>
+
+    <article class="gallery-item">
+      <img src="photo/gallery4.jpg" alt="Work 3">
+      <article>
+        <h4>Assignment Fighter</h4>
+      </article>
+    </article>
+
+    <article class="gallery-item">
+      <img src="photo/gallery5.jpg" alt="Work 3">
+      <article>
+        <h4>Sungai Moment</h4>
+      </article>
+    </article>
+
+    <article class="gallery-item">
+      <img src="photo/gallery6.jpg" alt="Work 3">
+      <article>
+        <h4>Sungai Moment</h4>
+      </article>
+    </article>
+
+    <article class="gallery-item">
+      <img src="photo/gallery7.jpg" alt="Work 3">
+      <article>
+        <h4>Hiking Moment</h4>
+      </article>
+    </article>
+
+    <article class="gallery-item">
+      <img src="photo/gallery8.jpg" alt="Work 3">
+      <article>
+        <h4>Hiking Moment</h4>
+      </article>
+    </article>
+
+    <article class="gallery-item">
+      <img src="photo/gallery9.jpg" alt="Work 3">
+      <article>
+        <h4>Hiking Moment</h4>
+      </article>
+    </article>
+
+    <article class="gallery-item">
+      <img src="photo/gallery10.jpg" alt="Work 3">
+      <article>
+        <h4>Hiking Moment</h4>
+      </article>
+    </article>
+
+    <article class="gallery-item">
+      <img src="photo/gallery11.jpg" alt="Work 3">
+      <article>
+        <h4>Hiking Moment</h4>
+      </article>
+    </article>
+
+    <article class="gallery-item">
+      <img src="photo/gallery12.jpg" alt="Work 3">
+      <article>
+        <h4>Hiking Moment</h4>
+      </article>
+    </article>
+
+    <article class="gallery-item">
+      <img src="photo/gallery13.jpg" alt="Work 3">
+      <article>
+        <h4>Hiking Moment</h4>
+      </article>
+    </article>
+
+    <article class="gallery-item">
+      <img src="photo/gallery14.jpg" alt="Work 3">
+      <article>
+        <h4>Hiking Moment</h4>
+      </article>
+    </article>
+
+    <article class="gallery-item">
+      <img src="photo/gallery15.jpg" alt="Work 3">
+      <article>
+        <h4>Hiking Moment</h4>
+      </article>
+    </article>
+
+    <article class="gallery-item">
+      <img src="photo/gallery16.jpg" alt="Work 3">
+      <article>
+        <h4>Hiking Moment</h4>
+      </article>
+    </article>
+
+    <article class="gallery-item">
+      <img src="photo/gallery17.jpg" alt="Work 3">
+      <article>
+        <h4>Hiking Moment</h4>
+      </article>
+    </article>
+
+    <article class="gallery-item">
+      <img src="photo/gallery18.jpg" alt="Work 3">
+      <article>
+        <h4>Hiking Moment</h4>
+      </article>
+    </article>
+
+    <article class="gallery-item">
+      <img src="photo/gallery19.jpg" alt="Work 3">
+      <article>
+        <h4>Campus Life</h4>
+      </article>
+    </article>
+
+    <article class="gallery-item">
+      <img src="photo/gallery20.jpg" alt="Work 3">
+      <article>
+        <h4>Campus Life</h4>
+      </article>
+    </article>
+
+    <article class="gallery-item">
+      <img src="photo/gallery21.jpg" alt="Work 3">
+      <article>
+        <h4>Campus Life</h4>
+      </article>
+    </article>
+
+    <article class="gallery-item">
+      <img src="photo/gallery22.jpg" alt="Work 3">
+      <article>
+        <h4>Campus Life</h4>
+      </article>
+    </article>
+
+    <article class="gallery-item">
+      <img src="photo/gallery23.jpg" alt="Work 3">
+      <article>
+        <h4>Campus Life</h4>
+      </article>
+    </article>
+
+    <article class="gallery-item">
+      <img src="photo/gallery24.jpg" alt="Work 3">
+      <article>
+        <h4>Campus Life</h4>
+      </article>
+    </article>
+
+    <article class="gallery-item">
+      <img src="photo/gallery25.jpg" alt="Work 3">
+      <article>
+        <h4>Campus Life</h4>
+      </article>
+    </article>
+
+    <article class="gallery-item">
+      <img src="photo/gallery26.jpg" alt="Work 3">
+      <article>
+        <h4>Campus Life</h4>
+      </article>
+    </article>
+
+    <article class="gallery-item">
+      <img src="photo/gallery27.jpg" alt="Work 3">
+      <article>
+        <h4>Campus Life</h4>
+      </article>
+    </article>
+
+    </section>
+</section>
+<section id="contact">
+  <article class="card" style="text-align:center;">
+    <h2>Get In Touch</h2>
+    <p>I am open to collaborations and opportunities.</p>
+    <p><strong>Email:</strong> yhsiyahya@gmail.com</p>
+    <p><strong>Phone No:</strong> 01139955699</p>
+    <p><strong>MLBB ID:</strong> 583146802</p>
+    <nav class="social-links">
+      <a href="https://instagram.com/yas_s02" target="_blank" class="social-icon instagram">
+        <i class="fab fa-instagram"></i>
+      </a>
+      
+      <a href="https://tiktok.com/@imambini5" target="_blank" class="social-icon tiktok">
+        <i class="fab fa-tiktok"></i>
+      </a>
+    </nav>
+  </article>
+</section>
+  </article>
+</section>
+
+
+
+</main>
+
+<footer>© 2026 MatYa WorkSpace | Built with Passion Mostly</footer>
+
+<script>
+function openPage(id) {
+  document.querySelectorAll("section").forEach(s => s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  window.scrollTo(0,0);
+}
+</script>
+
+</body>
+</html>
